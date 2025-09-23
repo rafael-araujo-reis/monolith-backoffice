@@ -34,21 +34,22 @@
                 <table>
                     <thead>
                         <tr>
-                            <th>Cabeçalho 1</th>
-                            <th>Cabeçalho 2</th>
-                            <th>Cabeçalho 3</th>
+                            <th>Perfil</th>
+                            <th>Nome</th>
+                            <th>CPF / CNPJ</th>
+                            <th>Ações</th>
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
-                            <td>Conteúdo 1</td>
-                            <td>Conteúdo 2</td>
-                            <td>Conteúdo 3</td>
-                        </tr>
-                        <tr>
-                            <td>Conteúdo 4</td>
-                            <td>Conteúdo 5</td>
-                            <td>Conteúdo 6</td>
+                        <tr *ngFor="let client of clients">
+                            <td>{{client.perfil}}</td>
+                            <td>{{client.nome}}</td>
+                            <td>{{client.cpfCnpj}}</td>
+                            <td>
+                                <button>Consultar</button>
+                                <button>Editar</button>
+                                <button>Excluir</button>
+                            </td>
                         </tr>
                     </tbody>
                 </table>

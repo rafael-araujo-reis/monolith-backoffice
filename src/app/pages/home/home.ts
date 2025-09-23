@@ -12,12 +12,14 @@ import { ClientsService } from 'app/services/clients/clients';
   styleUrl: './home.scss'
 })
 export class Home {
+  clients: Client[] = [];
   constructor(private clientsService: ClientsService) { }
 
 
   ngOnInit(): void {
     this.clientsService.getClients().subscribe((clients: Client[]) => {
       console.log(clients);
+      this.clients = clients;
     });
   }
 }
