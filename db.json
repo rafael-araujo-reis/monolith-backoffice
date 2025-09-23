@@ -1,24 +1,64 @@
 {
-    "clientes": [
+    "clients": [
         {
-            "id": 1,
+            "id": "c02875fa-1235-4971-8e16-f7878b24a998",
             "nome": "Maria Silva",
             "agencia": "1234",
             "conta": "56789-0",
             "tipoConta": "Corrente",
             "cpfCnpj": "123.456.789-00",
             "perfil": "PF",
-            "userId": "fd14d9f0-c3c4-4471-bb2b-78b11280a602"
+            "userIdManager": "fd14d9f0-c3c4-4471-bb2b-78b11280a602"
         },
         {
-            "id": 2,
+            "id": "b6972f89-b62a-4793-8222-4ff516ea7415",
+            "nome": "Beto Souza",
+            "agencia": "1234",
+            "conta": "44588-0",
+            "tipoConta": "Corrente",
+            "cpfCnpj": "123.336.789-00",
+            "perfil": "PF",
+            "userIdManager": "fd14d9f0-c3c4-4471-bb2b-78b11280a602"
+        },
+        {
+            "id": "b2f59806-b2cf-400b-9e5f-31f3b1432426",
+            "nome": "Pedro Santos",
+            "agencia": "5566",
+            "conta": "85998-0",
+            "tipoConta": "Corrente",
+            "cpfCnpj": "123.456.333-00",
+            "perfil": "PF",
+            "userIdManager": "24b53c32-8644-4920-a5e2-5900f01a8c68"
+        },
+        {
+            "id": "c1a4ede0-c8b1-4845-b024-c8aec41e7aee",
             "nome": "Empresa XPTO",
             "agencia": "4321",
             "conta": "98765-0",
             "tipoConta": "PJ",
             "cpfCnpj": "12.345.678/0001-99",
             "perfil": "PJ",
-            "userId": "24b53c32-8644-4920-a5e2-5900f01a8c68"
+            "userIdManager": "24b53c32-8644-4920-a5e2-5900f01a8c68"
+        },
+        {
+            "id": "4e72c35e-1629-4dc4-bcd5-6641e3c8ef76",
+            "nome": "Empresa AAAB",
+            "agencia": "4121",
+            "conta": "45799-0",
+            "tipoConta": "PJ",
+            "cpfCnpj": "12.345.678/0001-77",
+            "perfil": "PJ",
+            "userIdManager": "24b53c32-8644-4920-a5e2-5900f01a8c68"
+        },
+        {
+            "id": "100d6a10-ba9f-4810-b255-679c90385da6",
+            "nome": "Empresa do Teste",
+            "agencia": "1222",
+            "conta": "45788-0",
+            "tipoConta": "PJ",
+            "cpfCnpj": "12.345.678/0008-77",
+            "perfil": "PJ",
+            "userIdManager": "24b53c32-8644-4920-a5e2-5900f01a8c68"
         }
     ],
     "users": [
