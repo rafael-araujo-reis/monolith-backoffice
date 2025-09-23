@@ -32,7 +32,7 @@ export class Login {
         next: (user) => {
           if (user) {
             console.log('Login successful, redirecting...', user.id, user.name);
-            sessionStorage.setItem('userId', user.id.toString());
+            sessionStorage.setItem('userId', user.id);
             sessionStorage.setItem('userName', user.name);
             this.router.navigate(['/home']);
           } else {

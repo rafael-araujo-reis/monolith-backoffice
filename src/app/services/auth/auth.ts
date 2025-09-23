@@ -13,7 +13,7 @@ export class AuthService {
 
   constructor(private http: HttpClient) { }
 
-  login(username: string, password: string): Observable<{ id: number; name: string } | null> {
+  login(username: string, password: string): Observable<{ id: string; name: string } | null> {
     return this.http.get<User[]>(`${this.apiUrl}?username=${username}&password=${password}`)
       .pipe(
         map((users: User[]) => users.length > 0 ? { id: users[0].id, name: users[0].name } : null)
