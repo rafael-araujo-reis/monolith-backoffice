@@ -8,8 +8,7 @@
             "tipoConta": "Corrente",
             "cpfCnpj": "123.456.789-00",
             "perfil": "PF",
-            "gerente": "Carlos Souza",
-            "userId": 1
+            "userId": "fd14d9f0-c3c4-4471-bb2b-78b11280a602"
         },
         {
             "id": 2,
@@ -19,8 +18,21 @@
             "tipoConta": "PJ",
             "cpfCnpj": "12.345.678/0001-99",
             "perfil": "PJ",
-            "gerente": "Ana Lima",
-            "userId": 2
+            "userId": "24b53c32-8644-4920-a5e2-5900f01a8c68"
+        }
+    ],
+    "users": [
+        {
+            "id": "24b53c32-8644-4920-a5e2-5900f01a8c68",
+            "username": "maria.silva",
+            "name": "Maria Silva",
+            "password": "senha123"
+        },
+        {
+            "id": "fd14d9f0-c3c4-4471-bb2b-78b11280a602",
+            "username": "caio.souza",
+            "name": "Caio Souza",
+            "password": "senha456"
         }
     ]
 }

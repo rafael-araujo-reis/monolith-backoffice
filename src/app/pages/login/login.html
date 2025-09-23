@@ -1,1 +1,33 @@
-<p>login works!</p>
+<main class="login-container">
+    <h1 class="title">BackOffice <span class="subtitle">2.0</span></h1>
+    <mat-card class="card">
+        <form [formGroup]="form" (ngSubmit)="onSubmit()">
+            <p>
+                <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Usuário</mat-label>
+                    <input matInput type="text" placeholder="Digite seu usuário" id="username"
+                        formControlName="username">
+                    <mat-icon matSuffix>person</mat-icon>
+                </mat-form-field>
+            </p>
+
+            <p>
+                <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Senha</mat-label>
+                    <input matInput type="password" placeholder="Digite sua senha" id="password"
+                        formControlName="password">
+                    <mat-icon matSuffix>password</mat-icon>
+                </mat-form-field>
+            </p>
+
+            <div class="buttons-action">
+                <button matButton="filled" color="primary" type="submit">
+                    Acessar portal
+                </button>
+                <a mat-button href="https://www.google.com/" target="_blank">
+                    Esqueci minha senha
+                </a>
+            </div>
+        </form>
+    </mat-card>
+</main>
