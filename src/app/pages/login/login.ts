@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MaterialModule } from 'app/shared/material.module';
 import { AuthService } from 'app/services/auth';
+import { Router } from '@angular/router';
 @Component({
   selector: 'app-login',
   standalone: true,
@@ -12,8 +13,10 @@ import { AuthService } from 'app/services/auth';
 })
 export class Login {
   form: FormGroup;
+  isInvalid = false;
+  messageIsInvalid = "Usuário ou senha inválidos";
 
-  constructor(private fb: FormBuilder, private authService: AuthService) {
+  constructor(private fb: FormBuilder, private authService: AuthService, private router: Router) {
     this.form = this.fb.group({
       username: ['', Validators.required],
       password: ['', Validators.required]
@@ -22,22 +25,24 @@ export class Login {
 
   onSubmit() {
     if (this.form.valid) {
+      this.isInvalid = false;
       const { username, password } = this.form.value;
 
-      console.log('Username:', username);
-      console.log('Password:', password);
-
       this.authService.login(username, password).subscribe({
-        next: () => {
-          if (true) {
-            console.log('Login successful, redirecting...');
+        next: (user) => {
+          if (user) {
+            console.log('Login successful, redirecting...', user.id, user.name);
+            sessionStorage.setItem('userId', user.id.toString());
+            sessionStorage.setItem('userName', user.name);
+            this.router.navigate(['/home']);
           } else {
-            console.log('Invalid credentials');
+            this.isInvalid = true;
+            this.form.reset();
           }
         }
       })
     } else {
-      console.log('Show form errors');
+      console.error('Show form errors');
     }
   }
 }

@@ -1,6 +1,6 @@
 <main class="login-container">
     <h1 class="title">BackOffice <span class="subtitle">2.0</span></h1>
-    <mat-card class="card">
+    <mat-card class="card" *ngIf="form">
         <form [formGroup]="form" (ngSubmit)="onSubmit()">
             <p>
                 <mat-form-field appearance="outline" class="full-width">
@@ -20,6 +20,8 @@
                 </mat-form-field>
             </p>
 
+            <p *ngIf="isInvalid" class="error-message">{{ messageIsInvalid }}</p>
+
             <div class="buttons-action">
                 <button matButton="filled" color="primary" type="submit">
                     Acessar portal
@@ -29,5 +31,6 @@
                 </a>
             </div>
         </form>
+        <!-- } -->
     </mat-card>
 </main>
