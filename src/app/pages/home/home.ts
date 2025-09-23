@@ -1,5 +1,8 @@
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
+import { Client } from 'app/interfaces/clients.interface';
+import { AuthService } from 'app/services/auth/auth';
+import { ClientsService } from 'app/services/clients/clients';
 
 @Component({
   selector: 'app-home',
@@ -9,5 +12,12 @@ import { Component } from '@angular/core';
   styleUrl: './home.scss'
 })
 export class Home {
+  constructor(private clientsService: ClientsService) { }
 
+
+  ngOnInit(): void {
+    this.clientsService.getClients().subscribe((clients: Client[]) => {
+      console.log(clients);
+    });
+  }
 }
