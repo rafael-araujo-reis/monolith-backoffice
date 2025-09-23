@@ -1,5 +1,28 @@
 @use '@angular/material' as mat;
 
+:root {
+  /* Paleta principal */
+  --color-primary: #A30000;
+  --color-primary-dark: #6E0000;
+  --color-primary-light: #D80000;
+
+  /* Secundária */
+  --color-secondary: #2E3532;
+  --color-secondary-dark: #151818;
+  --color-secondary-light: #4F5858;
+
+  /* Neutras */
+  --color-background: #E0E2DB;
+  --color-surface: #ffffff;
+  --color-text: #2E3532;
+  --color-border: #e0e0e0;
+
+  /* Estados */
+  --color-success: #228826;
+  --color-warning: #ff9800;
+  --color-error: #f44336;
+}
+
 html {
   @include mat.theme((color: (primary: mat.$azure-palette,
         tertiary: mat.$blue-palette,
