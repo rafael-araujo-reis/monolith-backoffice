@@ -1,0 +1,26 @@
+{
+    "clientes": [
+        {
+            "id": 1,
+            "nome": "Maria Silva",
+            "agencia": "1234",
+            "conta": "56789-0",
+            "tipoConta": "Corrente",
+            "cpfCnpj": "123.456.789-00",
+            "perfil": "PF",
+            "gerente": "Carlos Souza",
+            "userId": 1
+        },
+        {
+            "id": 2,
+            "nome": "Empresa XPTO",
+            "agencia": "4321",
+            "conta": "98765-0",
+            "tipoConta": "PJ",
+            "cpfCnpj": "12.345.678/0001-99",
+            "perfil": "PJ",
+            "gerente": "Ana Lima",
+            "userId": 2
+        }
+    ]
+}
