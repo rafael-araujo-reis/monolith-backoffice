@@ -1,0 +1,16 @@
+<h2 mat-dialog-title>Dados do Cliente</h2>
+<mat-dialog-content>
+  <p><strong>ID:</strong> {{ data.id }}</p>
+  <p><strong>Nome:</strong> {{ data.nome }}</p>
+  <p><strong>CPF/CNPJ:</strong> {{ data.cpfCnpj }}</p>
+  <p><strong>Agencia:</strong> {{ data.agencia }}</p>
+  <p><strong>Conta:</strong> {{ data.conta }}</p>
+  <p><strong>Tipo Conta:</strong> {{ data.tipoConta }}</p>
+  <p><strong>Segmento:</strong> {{ data.perfil }}</p>
+
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button (click)="onClose()">Atualizar dados</button>
+  <button mat-button (click)="onClose()">Excluir cliente</button>
+  <button mat-button (click)="onClose()">Fechar</button>
+</mat-dialog-actions>
