@@ -27,6 +27,25 @@
       ]
     },
     {
+      "id": "51af5477-1548-4d0e-aaf7-4e87091dbc02",
+      "name": "Pamela Borges",
+      "agency": "5596",
+      "account": "85978-0",
+      "typeAccount": "Corrente",
+      "cpfCnpj": "123.478.333-00",
+      "segment": "PF",
+      "userIdManager": "24b53c32-8644-4920-a5e2-5900f01a8c68",
+      "products": [
+        {
+          "product": "Empréstimo",
+          "availableLimit": 50000,
+          "contractedAmount": 30000,
+          "availableAmount": 20000,
+          "contracted": true
+        }
+      ]
+    },
+    {
       "id": "c1a4ede0-c8b1-4845-b024-c8aec41e7aee",
       "name": "Empresa XPTO",
       "agency": "4321",
@@ -164,9 +183,9 @@
         {
           "product": "Financiamento",
           "availableLimit": 200000,
-          "contractedAmount": 0,
-          "availableAmount": 200000,
-          "contracted": false
+          "contractedAmount": 100000,
+          "availableAmount": 100000,
+          "contracted": true
         },
         {
           "product": "Limite de Conta",
@@ -198,13 +217,6 @@
           "product": "Financiamento",
           "availableLimit": 180000,
           "contractedAmount": 180000,
-          "availableAmount": 0,
-          "contracted": true
-        },
-        {
-          "product": "Limite de Conta",
-          "availableLimit": 10000,
-          "contractedAmount": 10000,
           "availableAmount": 0,
           "contracted": true
         }

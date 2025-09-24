@@ -9,6 +9,7 @@ import { MaterialModule } from 'app/shared/material.module';
 import { MaskCpfCnpjPipe } from 'app/shared/pipes/mask-cpf-cnpj.pipe';
 import { Header } from 'app/shared/components/header/header';
 import { Menu } from 'app/shared/components/menu/menu';
+import { Customer, Product, ProductSummary } from 'app/interfaces/products.interface';
 
 @Component({
   selector: 'app-home',
@@ -19,6 +20,8 @@ import { Menu } from 'app/shared/components/menu/menu';
 })
 export class Home {
   clients: Client[] = [];
+  customers: Product[] = [];
+  productSummary: ProductSummary[] = [];
   constructor(private clientsService: ClientsService, private authService: AuthService, private dialog: MatDialog) { }
 
   ngOnInit(): void {
@@ -27,7 +30,10 @@ export class Home {
     if (!!idUser) {
       this.clientsService.getClients(idUser).subscribe((clients: Client[]) => {
         this.clients = clients;
-        console.log(clients)
+        this.customers = clients.map(client => (client.products)).flat();
+
+        this.productSummary = this.summarizeProducts(this.customers);
+        console.log('this.productSummary', this.productSummary)
       });
     }
   }
@@ -36,5 +42,26 @@ export class Home {
     this.dialog.open(ClientDialogComponent, {
       data: client
     });
+  }
+
+  summarizeProducts(products: Product[]): ProductSummary[] {
+    const summaryMap: Record<string, { total: number; contracted: number }> = {};
+
+    products.forEach(prod => {
+      if (!summaryMap[prod.product]) {
+        summaryMap[prod.product] = { total: 0, contracted: 0 };
+      }
+
+      if (prod.contracted) {
+        summaryMap[prod.product].contracted += 1;
+      }
+      summaryMap[prod.product].total += 1;
+    });
+
+    return Object.entries(summaryMap).map(([product, counts]) => ({
+      product,
+      total: counts.total,
+      contracted: counts.contracted
+    }));
   }
 }

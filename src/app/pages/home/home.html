@@ -8,13 +8,15 @@
         <section class="main-content">
 
             <section class="cards">
-                <article class="card">Card produto 1</article>
-                <article class="card">Card produto 2</article>
-                <article class="card">Card produto 3</article>
+                <article class="card" *ngFor="let product of productSummary">
+                    <p> {{ product.product }} </p>
+                    <span> <strong>{{ product.contracted }}</strong> de <strong>{{ product.total }}</strong> contratados
+                    </span>
+
+                </article>
             </section>
 
             <section class="data-table">
-                <h2>Conteúdo da Página</h2>
                 <button>Adicionar novo cliente</button>
                 <table>
                     <thead>

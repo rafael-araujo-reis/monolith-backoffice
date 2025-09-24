@@ -1,3 +1,5 @@
+import { Product } from "./products.interface";
+
 export interface Client {
     id: string;
     name: string;
@@ -7,4 +9,5 @@ export interface Client {
     cpfCnpj: string;
     segment: string;
     userIdManager: string;
+    products: Product[];
 }
