@@ -2,10 +2,11 @@ import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { MenuProfile } from 'app/interfaces/menu-profile.interface';
 import { MenuProfileService } from 'app/services/menu-profile/menu-profile';
+import { MaterialModule } from 'app/shared/material.module';
 
 @Component({
   selector: 'app-menu',
-  imports: [CommonModule],
+  imports: [CommonModule, MaterialModule],
   templateUrl: './menu.html',
   styleUrl: './menu.scss'
 })

@@ -1,0 +1,25 @@
+:host {
+    width: 100% !important;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+
+
+    td {
+        padding: 12px 15px;
+        border: 1px solid #eee;
+
+        &:nth-child(even) {
+            // background: #f9f9f9;
+        }
+    }
+
+    th {
+        padding: 8px;
+        background: var(--color-primary);
+        color: white;
+        text-align: center;
+    }
+}
