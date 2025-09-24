@@ -19,4 +19,8 @@ export class ClientsService {
   updateClient(id: string, data: any): Observable<any> {
     return this.http.patch(`${this.apiUrl}/${id}`, data);
   }
+
+  deleteClient(id: string) {
+    return this.http.delete(`${this.apiUrl}/${id}`);
+  }
 }

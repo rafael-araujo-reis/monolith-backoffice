@@ -38,10 +38,25 @@ export class Home {
   }
 
   detailsClient(client: Client) {
-    this.dialog.open(ClientDialogComponent, {
+    const dialogRef = this.dialog.open(ClientDialogComponent, {
       width: '80%',
       panelClass: 'my-dialog',
       data: client
+    });
+
+    dialogRef.afterClosed().subscribe((result) => {
+      if (result) {
+        const index = this.clients.findIndex(c => c.id === result.id);
+
+        if (index !== -1) {
+          this.clients[index] = result;
+          this.clients = [...this.clients];
+        }
+      }
+
+      if (result.deleted) {
+        this.clients = this.clients.filter(c => c.id !== result.id);
+      }
     });
   }
 

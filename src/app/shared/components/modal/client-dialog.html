@@ -32,11 +32,24 @@
           <td><input type="checkbox" [checked]="product.contracted" disabled /></td>
       </tbody>
     </table>
+
+    <div *ngIf="showDeleteInput" style="margin-top: 20px;">
+      <mat-form-field appearance="fill">
+        <mat-label>Senha</mat-label>
+        <input matInput [type]="hidePassword ? 'password' : 'text'" [formControl]="deletePasswordControl" />
+        <button mat-icon-button matSuffix (click)="hidePassword = !hidePassword" type="button">
+          {{ hidePassword ? 'Mostrar' : 'Ocultar' }}
+        </button>
+      </mat-form-field>
+      <button mat-raised-button color="warn" (click)="confirmDelete()">Confirmar exclusão</button>
+    </div>
   </mat-dialog-content>
 
   <mat-dialog-actions align="end">
     <button mat-button type="button" (click)="enableEdit()" *ngIf="!editMode">Editar</button>
     <button mat-button type="button" (click)="save()" *ngIf="editMode">Salvar</button>
+    <button mat-button type="button" color="warn" (click)="passwordDelete()" *ngIf="!showDeleteInput">Excluir
+      cliente</button>
     <button mat-button type="button" (click)="onClose()">Fechar</button>
   </mat-dialog-actions>
 </form>

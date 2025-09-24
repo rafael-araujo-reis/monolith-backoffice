@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, inject, Inject, LOCALE_ID } from '@angular/core';
-import { FormArray, FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormArray, FormBuilder, FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { MatInputModule } from '@angular/material/input';
@@ -12,13 +12,18 @@ import { ClientsService } from 'app/services/clients/clients';
   templateUrl: './client-dialog.html',
   styleUrls: ['./client-dialog.scss'],
   standalone: true,
-  imports: [MaterialModule, CommonModule, ReactiveFormsModule, MatInputModule, MatButtonModule],
+  imports: [MaterialModule, CommonModule, ReactiveFormsModule, MatInputModule, MatButtonModule, FormsModule],
   providers: [FormBuilder, { provide: LOCALE_ID, useValue: 'pt-BR' }]
 })
 export class ClientDialogComponent {
 
   clientForm!: FormGroup;
   editMode = false;
+
+  showDeleteInput = false;
+  hidePassword = true;
+  deletePasswordControl = new FormControl('');
+
   private fb = inject(FormBuilder);
   private clientService = inject(ClientsService);
   private dialogRef = inject(MatDialogRef<ClientDialogComponent>);
@@ -75,6 +80,21 @@ export class ClientDialogComponent {
 
   onClose(): void {
     this.dialogRef.close();
+  }
+
+  passwordDelete(): void {
+    this.showDeleteInput = true;
+  }
+
+  confirmDelete(): void {
+    if (this.deletePasswordControl.value === '1234') { // substitua pela lógica real
+      this.clientService.deleteClient(this.data.id).subscribe({
+        next: () => this.dialogRef.close({ deleted: true, id: this.data.id }),
+        error: (err) => console.error('Erro ao deletar cliente', err)
+      });
+    } else {
+      alert('Senha incorreta!');
+    }
   }
 
   deleteClient(): void {
