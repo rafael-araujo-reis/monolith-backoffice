@@ -6,6 +6,8 @@ import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { MatInputModule } from '@angular/material/input';
 import { MaterialModule } from '../../material.module';
 import { ClientsService } from 'app/services/clients/clients';
+import { EMPTY, switchMap } from 'rxjs';
+import { AuthService } from 'app/services/auth/auth';
 
 @Component({
   selector: 'app-client-dialog',
@@ -26,6 +28,7 @@ export class ClientDialogComponent {
 
   private fb = inject(FormBuilder);
   private clientService = inject(ClientsService);
+  private authService = inject(AuthService);
   private dialogRef = inject(MatDialogRef<ClientDialogComponent>);
   data = inject(MAT_DIALOG_DATA);
 
@@ -87,15 +90,28 @@ export class ClientDialogComponent {
   }
 
   confirmDelete(): void {
-    if (this.deletePasswordControl.value === '1234') { // substitua pela lógica real
-      this.clientService.deleteClient(this.data.id).subscribe({
-        next: () => this.dialogRef.close({ deleted: true, id: this.data.id }),
-        error: (err) => console.error('Erro ao deletar cliente', err)
-      });
-    } else {
-      alert('Senha incorreta!');
+    const username = sessionStorage.getItem('userNameLogged');
+    const password = this.deletePasswordControl.value;
+
+    if (!username || !password) {
+      alert('Usuário ou senha inválidos');
+      return;
     }
+
+    this.authService.validatePassword(username, password).pipe(
+      switchMap(isValid => {
+        if (!isValid) {
+          alert('Senha incorreta!');
+          return EMPTY;
+        }
+        return this.clientService.deleteClient(this.data.id);
+      })
+    ).subscribe({
+      next: () => this.dialogRef.close({ deleted: true, id: this.data.id }),
+      error: (err: any) => console.error('Erro ao deletar cliente', err)
+    });
   }
+
 
   deleteClient(): void {
     console.log('Excluir cliente:', this.data);

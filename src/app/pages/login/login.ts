@@ -34,6 +34,7 @@ export class Login {
             sessionStorage.setItem('userId', user.id);
             sessionStorage.setItem('profileId', user.profileId);
             sessionStorage.setItem('userName', user.name);
+            sessionStorage.setItem('userNameLogged', user.username);
             this.router.navigate(['/home']);
           } else {
             this.isInvalid = true;
