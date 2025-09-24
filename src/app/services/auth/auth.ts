@@ -19,4 +19,17 @@ export class AuthService {
         map((users: User[]) => users.length > 0 ? { id: users[0].id, name: users[0].name } : null)
       );
   }
+
+  setSessionStorage(key:string, value: string): void {
+    sessionStorage.setItem(key, value)
+  }
+
+  getSessionStorage(key: string): string | null {
+    const value = sessionStorage.getItem(key);
+    return value || null;
+  }
+
+  clearKeySessionStorage(key: string): void {
+    sessionStorage.removeItem(key);
+  }
 }

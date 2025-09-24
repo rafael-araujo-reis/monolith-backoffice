@@ -1,3 +1,4 @@
+import { AuthService } from 'app/services/auth/auth';
 
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
@@ -13,9 +14,7 @@ export class ClientsService {
 
   constructor(private http: HttpClient) { }
 
-  // http://localhost:3000/clients?userIdManager=fd14d9f0-c3c4-4471-bb2b-78b11280a602
-
-  getClients(): Observable<any[]> {
-    return this.http.get<any[]>(`${this.apiUrl}?userIdManager=fd14d9f0-c3c4-4471-bb2b-78b11280a602`);
+  getClients(idUser: string): Observable<any[]> {
+    return this.http.get<any[]>(`${this.apiUrl}?userIdManager=${idUser}`);
   }
 }
