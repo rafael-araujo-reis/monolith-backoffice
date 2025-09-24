@@ -31,8 +31,8 @@ export class Login {
       this.authService.login(username, password).subscribe({
         next: (user) => {
           if (user) {
-            console.log('Login successful, redirecting...', user.id, user.name);
             sessionStorage.setItem('userId', user.id);
+            sessionStorage.setItem('profileId', user.profileId);
             sessionStorage.setItem('userName', user.name);
             this.router.navigate(['/home']);
           } else {

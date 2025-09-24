@@ -417,49 +417,49 @@
       "username": "maria.silva",
       "name": "Maria Silva",
       "password": "senha123",
-      "perfilId": "c5c89f34-3e7c-4d39-9fbb-34e0f56e1234"
+      "profileId": "c5c89f34-3e7c-4d39-9fbb-34e0f56e1234"
     },
     {
       "id": "fd14d9f0-c3c4-4471-bb2b-78b11280a602",
       "username": "caio.souza",
       "name": "Caio Souza",
       "password": "senha456",
-      "perfilId": "c5c89f34-3e7c-4d39-9fbb-34e0f56e1234"
+      "profileId": "c5c89f34-3e7c-4d39-9fbb-34e0f56e1234"
     },
     {
       "id": "a0bdcaeb-3cb4-451a-b50b-9374c025986e",
       "username": "bruno.lima",
       "name": "Bruno Lima",
       "password": "teste222",
-      "perfilId": "f9d3e6a1-0d84-4f11-8f8b-99b3a89c5678"
+      "profileId": "f9d3e6a1-0d84-4f11-8f8b-99b3a89c5678"
     }
   ],
   "profiles": [
     {
       "id": "c5c89f34-3e7c-4d39-9fbb-34e0f56e1234",
       "nome": "Analista",
-      "funcionalidades": [
-        {
-          "nome": "Configurações",
-          "icone": "settings"
-        },
+      "itemsMenu": [
         {
           "nome": "Carteira de Clientes",
           "icone": "account_balance_wallet"
+        },
+        {
+          "nome": "Configurações",
+          "icone": "settings"
         }
       ]
     },
     {
       "id": "f9d3e6a1-0d84-4f11-8f8b-99b3a89c5678",
       "nome": "Gerencial",
-      "funcionalidades": [
-        {
-          "nome": "Configurações",
-          "icone": "settings"
-        },
+      "itemsMenu": [
         {
           "nome": "Carteira de Clientes",
           "icone": "account_balance_wallet"
+        },
+        {
+          "nome": "Configurações",
+          "icone": "settings"
         },
         {
           "nome": "Relatórios",
