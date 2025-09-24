@@ -1,0 +1,42 @@
+<h2 mat-dialog-title>Dados do Cliente</h2>
+<mat-dialog-content>
+  <p><strong>ID:</strong> {{ data.id }}</p>
+  <p><strong>Nome:</strong> {{ data.name }}</p>
+  <p><strong>CPF/CNPJ:</strong> {{ data.cpfCnpj }}</p>
+  <p><strong>Agencia:</strong> {{ data.agency }}</p>
+  <p><strong>Conta:</strong> {{ data.account }}</p>
+  <p><strong>Tipo Conta:</strong> {{ data.typeAccount }}</p>
+  <p><strong>Segmento:</strong> {{ data.segment }}</p>
+
+  <p>{{ data.products[0].availableLimit | currency:'BRL':'symbol':'1.2-2' : 'pt-BR' }}</p>
+
+  <h3>Produtos disponíveis</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Produto</th>
+        <th>Limite Disponível</th>
+        <th>Valor Contratado</th>
+        <th>Valor Disponível</th>
+        <th>Contratado</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let product of data.products">
+        <td>{{ product.product }}</td>
+        <td>{{ product.availableLimit | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</td>
+        <td>{{ product.contractedAmount | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</td>
+        <td>{{ product.availableAmount | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</td>
+        <td>{{ product.contracted ? 'Sim' : 'Não' }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+
+
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button (click)="updateDataClient()">Atualizar dados</button>
+  <button mat-button (click)="deleteClient()">Excluir cliente</button>
+  <button mat-button (click)="onClose()">Fechar</button>
+</mat-dialog-actions>

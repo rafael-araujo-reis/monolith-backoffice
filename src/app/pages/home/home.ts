@@ -1,4 +1,4 @@
-import { ClientDialogComponent } from 'app/shared/client-dialog';
+import { ClientDialogComponent } from 'app/shared/components/modal/client-dialog';
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
@@ -33,13 +33,14 @@ export class Home {
         this.customers = clients.map(client => (client.products)).flat();
 
         this.productSummary = this.summarizeProducts(this.customers);
-        console.log('this.productSummary', this.productSummary)
       });
     }
   }
 
   detailsClient(client: Client) {
     this.dialog.open(ClientDialogComponent, {
+      width: '80%',
+      panelClass: 'my-dialog',
       data: client
     });
   }
