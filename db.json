@@ -1,78 +1,434 @@
 {
-    "clients": [
+  "clients": [
+    {
+      "id": "b2f59806-b2cf-400b-9e5f-31f3b1432426",
+      "nome": "Pedro Santos",
+      "agencia": "5566",
+      "conta": "85998-0",
+      "tipoConta": "Corrente",
+      "cpfCnpj": "123.456.333-00",
+      "perfil": "PF",
+      "userIdManager": "24b53c32-8644-4920-a5e2-5900f01a8c68",
+      "produtos": [
         {
-            "id": "c02875fa-1235-4971-8e16-f7878b24a998",
-            "nome": "Maria Silva",
-            "agencia": "1234",
-            "conta": "56789-0",
-            "tipoConta": "Corrente",
-            "cpfCnpj": "123.456.789-00",
-            "perfil": "PF",
-            "userIdManager": "fd14d9f0-c3c4-4471-bb2b-78b11280a602"
+          "tipo": "Empréstimo",
+          "valorLimiteDisponivel": 50000,
+          "valorContratado": 30000,
+          "valorDisponivel": 20000,
+          "contratado": true
         },
         {
-            "id": "b6972f89-b62a-4793-8222-4ff516ea7415",
-            "nome": "Beto Souza",
-            "agencia": "1234",
-            "conta": "44588-0",
-            "tipoConta": "Corrente",
-            "cpfCnpj": "123.336.789-00",
-            "perfil": "PF",
-            "userIdManager": "fd14d9f0-c3c4-4471-bb2b-78b11280a602"
-        },
-        {
-            "id": "b2f59806-b2cf-400b-9e5f-31f3b1432426",
-            "nome": "Pedro Santos",
-            "agencia": "5566",
-            "conta": "85998-0",
-            "tipoConta": "Corrente",
-            "cpfCnpj": "123.456.333-00",
-            "perfil": "PF",
-            "userIdManager": "24b53c32-8644-4920-a5e2-5900f01a8c68"
-        },
-        {
-            "id": "c1a4ede0-c8b1-4845-b024-c8aec41e7aee",
-            "nome": "Empresa XPTO",
-            "agencia": "4321",
-            "conta": "98765-0",
-            "tipoConta": "PJ",
-            "cpfCnpj": "12.345.678/0001-99",
-            "perfil": "PJ",
-            "userIdManager": "24b53c32-8644-4920-a5e2-5900f01a8c68"
-        },
-        {
-            "id": "4e72c35e-1629-4dc4-bcd5-6641e3c8ef76",
-            "nome": "Empresa AAAB",
-            "agencia": "4121",
-            "conta": "45799-0",
-            "tipoConta": "PJ",
-            "cpfCnpj": "12.345.678/0001-77",
-            "perfil": "PJ",
-            "userIdManager": "24b53c32-8644-4920-a5e2-5900f01a8c68"
-        },
-        {
-            "id": "100d6a10-ba9f-4810-b255-679c90385da6",
-            "nome": "Empresa do Teste",
-            "agencia": "1222",
-            "conta": "45788-0",
-            "tipoConta": "PJ",
-            "cpfCnpj": "12.345.678/0008-77",
-            "perfil": "PJ",
-            "userIdManager": "24b53c32-8644-4920-a5e2-5900f01a8c68"
+          "tipo": "Limite de Conta",
+          "valorLimiteDisponivel": 10000,
+          "valorContratado": 5000,
+          "valorDisponivel": 5000,
+          "contratado": true
         }
-    ],
-    "users": [
+      ]
+    },
+    {
+      "id": "c1a4ede0-c8b1-4845-b024-c8aec41e7aee",
+      "nome": "Empresa XPTO",
+      "agencia": "4321",
+      "conta": "98765-0",
+      "tipoConta": "PJ",
+      "cpfCnpj": "12.345.678/0001-99",
+      "perfil": "PJ",
+      "userIdManager": "24b53c32-8644-4920-a5e2-5900f01a8c68",
+      "produtos": [
         {
-            "id": "24b53c32-8644-4920-a5e2-5900f01a8c68",
-            "username": "maria.silva",
-            "name": "Maria Silva",
-            "password": "senha123"
+          "tipo": "Empréstimo",
+          "valorLimiteDisponivel": 80000,
+          "valorContratado": 40000,
+          "valorDisponivel": 40000,
+          "contratado": true
         },
         {
-            "id": "fd14d9f0-c3c4-4471-bb2b-78b11280a602",
-            "username": "caio.souza",
-            "name": "Caio Souza",
-            "password": "senha456"
+          "tipo": "Limite de Conta",
+          "valorLimiteDisponivel": 15000,
+          "valorContratado": 10000,
+          "valorDisponivel": 5000,
+          "contratado": true
         }
-    ]
+      ]
+    },
+    {
+      "id": "4e72c35e-1629-4dc4-bcd5-6641e3c8ef76",
+      "nome": "Empresa AAAB",
+      "agencia": "4121",
+      "conta": "45799-0",
+      "tipoConta": "PJ",
+      "cpfCnpj": "12.345.678/0001-77",
+      "perfil": "PJ",
+      "userIdManager": "24b53c32-8644-4920-a5e2-5900f01a8c68",
+      "produtos": [
+        {
+          "tipo": "Empréstimo",
+          "valorLimiteDisponivel": 50000,
+          "valorContratado": 0,
+          "valorDisponivel": 50000,
+          "contratado": false
+        },
+        {
+          "tipo": "Limite de Conta",
+          "valorLimiteDisponivel": 10000,
+          "valorContratado": 0,
+          "valorDisponivel": 10000,
+          "contratado": false
+        }
+      ]
+    },
+    {
+      "id": "c02875fa-1235-4971-8e16-f7878b24a998",
+      "nome": "Maria Silva",
+      "agencia": "1234",
+      "conta": "56789-0",
+      "tipoConta": "Corrente",
+      "cpfCnpj": "123.456.789-00",
+      "perfil": "PF",
+      "userIdManager": "fd14d9f0-c3c4-4471-bb2b-78b11280a602",
+      "produtos": [
+        {
+          "tipo": "Empréstimo",
+          "valorLimiteDisponivel": 40000,
+          "valorContratado": 20000,
+          "valorDisponivel": 20000,
+          "contratado": true
+        },
+        {
+          "tipo": "Financiamento",
+          "valorLimiteDisponivel": 120000,
+          "valorContratado": 60000,
+          "valorDisponivel": 60000,
+          "contratado": true
+        },
+        {
+          "tipo": "Limite de Conta",
+          "valorLimiteDisponivel": 8000,
+          "valorContratado": 4000,
+          "valorDisponivel": 4000,
+          "contratado": true
+        }
+      ]
+    },
+    {
+      "id": "b6972f89-b62a-4793-8222-4ff516ea7415",
+      "nome": "Beto Souza",
+      "agencia": "1234",
+      "conta": "44588-0",
+      "tipoConta": "Corrente",
+      "cpfCnpj": "123.336.789-00",
+      "perfil": "PF",
+      "userIdManager": "fd14d9f0-c3c4-4471-bb2b-78b11280a602",
+      "produtos": [
+        {
+          "tipo": "Empréstimo",
+          "valorLimiteDisponivel": 60000,
+          "valorContratado": 0,
+          "valorDisponivel": 60000,
+          "contratado": false
+        },
+        {
+          "tipo": "Financiamento",
+          "valorLimiteDisponivel": 100000,
+          "valorContratado": 50000,
+          "valorDisponivel": 50000,
+          "contratado": true
+        },
+        {
+          "tipo": "Limite de Conta",
+          "valorLimiteDisponivel": 12000,
+          "valorContratado": 6000,
+          "valorDisponivel": 6000,
+          "contratado": true
+        }
+      ]
+    },
+    {
+      "id": "d1f9b9f0-aaaa-1111-bbbb-cccccccc0001",
+      "nome": "Fernanda Lima",
+      "agencia": "1234",
+      "conta": "88991-0",
+      "tipoConta": "Corrente",
+      "cpfCnpj": "345.678.999-00",
+      "perfil": "PF",
+      "userIdManager": "fd14d9f0-c3c4-4471-bb2b-78b11280a602",
+      "produtos": [
+        {
+          "tipo": "Empréstimo",
+          "valorLimiteDisponivel": 50000,
+          "valorContratado": 30000,
+          "valorDisponivel": 20000,
+          "contratado": true
+        },
+        {
+          "tipo": "Financiamento",
+          "valorLimiteDisponivel": 200000,
+          "valorContratado": 0,
+          "valorDisponivel": 200000,
+          "contratado": false
+        },
+        {
+          "tipo": "Limite de Conta",
+          "valorLimiteDisponivel": 10000,
+          "valorContratado": 0,
+          "valorDisponivel": 10000,
+          "contratado": false
+        }
+      ]
+    },
+    {
+      "id": "d1f9b9f0-aaaa-1111-bbbb-cccccccc0002",
+      "nome": "João Oliveira",
+      "agencia": "1234",
+      "conta": "77882-0",
+      "tipoConta": "Corrente",
+      "cpfCnpj": "456.789.123-00",
+      "perfil": "PF",
+      "userIdManager": "fd14d9f0-c3c4-4471-bb2b-78b11280a602",
+      "produtos": [
+        {
+          "tipo": "Empréstimo",
+          "valorLimiteDisponivel": 90000,
+          "valorContratado": 45000,
+          "valorDisponivel": 45000,
+          "contratado": true
+        },
+        {
+          "tipo": "Financiamento",
+          "valorLimiteDisponivel": 180000,
+          "valorContratado": 180000,
+          "valorDisponivel": 0,
+          "contratado": true
+        },
+        {
+          "tipo": "Limite de Conta",
+          "valorLimiteDisponivel": 10000,
+          "valorContratado": 10000,
+          "valorDisponivel": 0,
+          "contratado": true
+        }
+      ]
+    },
+    {
+      "id": "e1f9b9f0-aaaa-2222-bbbb-cccccccc0003",
+      "nome": "Carlos Ferreira",
+      "agencia": "1234",
+      "conta": "22445-0",
+      "tipoConta": "Corrente",
+      "cpfCnpj": "987.654.321-00",
+      "perfil": "PF",
+      "userIdManager": "a0bdcaeb-3cb4-451a-b50b-9374c025986e",
+      "produtos": [
+        {
+          "tipo": "Cartão de Crédito",
+          "valorLimiteDisponivel": 15000,
+          "valorContratado": 5000,
+          "valorDisponivel": 10000,
+          "contratado": true
+        },
+        {
+          "tipo": "Empréstimo",
+          "valorLimiteDisponivel": 60000,
+          "valorContratado": 30000,
+          "valorDisponivel": 30000,
+          "contratado": true
+        },
+        {
+          "tipo": "Financiamento",
+          "valorLimiteDisponivel": 200000,
+          "valorContratado": 100000,
+          "valorDisponivel": 100000,
+          "contratado": true
+        },
+        {
+          "tipo": "Limite de Conta",
+          "valorLimiteDisponivel": 12000,
+          "valorContratado": 6000,
+          "valorDisponivel": 6000,
+          "contratado": true
+        }
+      ]
+    },
+    {
+      "id": "e1f9b9f0-aaaa-2222-bbbb-cccccccc0004",
+      "nome": "Patrícia Gomes",
+      "agencia": "1234",
+      "conta": "99332-0",
+      "tipoConta": "Corrente",
+      "cpfCnpj": "789.456.123-00",
+      "perfil": "PF",
+      "userIdManager": "a0bdcaeb-3cb4-451a-b50b-9374c025986e",
+      "produtos": [
+        {
+          "tipo": "Cartão de Crédito",
+          "valorLimiteDisponivel": 10000,
+          "valorContratado": 0,
+          "valorDisponivel": 10000,
+          "contratado": false
+        },
+        {
+          "tipo": "Empréstimo",
+          "valorLimiteDisponivel": 40000,
+          "valorContratado": 20000,
+          "valorDisponivel": 20000,
+          "contratado": true
+        },
+        {
+          "tipo": "Financiamento",
+          "valorLimiteDisponivel": 150000,
+          "valorContratado": 0,
+          "valorDisponivel": 150000,
+          "contratado": false
+        },
+        {
+          "tipo": "Limite de Conta",
+          "valorLimiteDisponivel": 15000,
+          "valorContratado": 0,
+          "valorDisponivel": 15000,
+          "contratado": false
+        }
+      ]
+    },
+    {
+      "id": "e1f9b9f0-aaaa-2222-bbbb-cccccccc0005",
+      "nome": "Luciana Prado",
+      "agencia": "1234",
+      "conta": "11447-0",
+      "tipoConta": "Corrente",
+      "cpfCnpj": "321.654.987-00",
+      "perfil": "PF",
+      "userIdManager": "a0bdcaeb-3cb4-451a-b50b-9374c025986e",
+      "produtos": [
+        {
+          "tipo": "Cartão de Crédito",
+          "valorLimiteDisponivel": 12000,
+          "valorContratado": 0,
+          "valorDisponivel": 12000,
+          "contratado": false
+        },
+        {
+          "tipo": "Empréstimo",
+          "valorLimiteDisponivel": 50000,
+          "valorContratado": 0,
+          "valorDisponivel": 50000,
+          "contratado": false
+        },
+        {
+          "tipo": "Financiamento",
+          "valorLimiteDisponivel": 200000,
+          "valorContratado": 0,
+          "valorDisponivel": 200000,
+          "contratado": false
+        },
+        {
+          "tipo": "Limite de Conta",
+          "valorLimiteDisponivel": 20000,
+          "valorContratado": 0,
+          "valorDisponivel": 20000,
+          "contratado": false
+        }
+      ]
+    },
+    {
+      "id": "e1f9b9f0-aaaa-2222-bbbb-cccccccc0006",
+      "nome": "Rodrigo Mendes",
+      "agencia": "1234",
+      "conta": "55883-0",
+      "tipoConta": "Corrente",
+      "cpfCnpj": "111.222.333-44",
+      "perfil": "PF",
+      "userIdManager": "a0bdcaeb-3cb4-451a-b50b-9374c025986e",
+      "produtos": [
+        {
+          "tipo": "Cartão de Crédito",
+          "valorLimiteDisponivel": 8000,
+          "valorContratado": 4000,
+          "valorDisponivel": 4000,
+          "contratado": true
+        },
+        {
+          "tipo": "Empréstimo",
+          "valorLimiteDisponivel": 60000,
+          "valorContratado": 0,
+          "valorDisponivel": 60000,
+          "contratado": false
+        },
+        {
+          "tipo": "Financiamento",
+          "valorLimiteDisponivel": 180000,
+          "valorContratado": 0,
+          "valorDisponivel": 180000,
+          "contratado": false
+        },
+        {
+          "tipo": "Limite de Conta",
+          "valorLimiteDisponivel": 10000,
+          "valorContratado": 0,
+          "valorDisponivel": 10000,
+          "contratado": false
+        }
+      ]
+    },
+    {
+      "id": "e1f9b9f0-aaaa-2222-bbbb-cccccccc0007",
+      "nome": "Tatiane Rocha",
+      "agencia": "1234",
+      "conta": "66774-0",
+      "tipoConta": "Corrente",
+      "cpfCnpj": "222.333.444-55",
+      "perfil": "PF",
+      "userIdManager": "a0bdcaeb-3cb4-451a-b50b-9374c025986e",
+      "produtos": [
+        {
+          "tipo": "Cartão de Crédito",
+          "valorLimiteDisponivel": 10000,
+          "valorContratado": 0,
+          "valorDisponivel": 10000,
+          "contratado": false
+        },
+        {
+          "tipo": "Empréstimo",
+          "valorLimiteDisponivel": 40000,
+          "valorContratado": 20000,
+          "valorDisponivel": 20000,
+          "contratado": true
+        },
+        {
+          "tipo": "Financiamento",
+          "valorLimiteDisponivel": 100000,
+          "valorContratado": 50000,
+          "valorDisponivel": 50000,
+          "contratado": true
+        },
+        {
+          "tipo": "Limite de Conta",
+          "valorLimiteDisponivel": 12000,
+          "valorContratado": 6000,
+          "valorDisponivel": 6000,
+          "contratado": true
+        }
+      ]
+    }
+  ],
+  "users": [
+    {
+      "id": "24b53c32-8644-4920-a5e2-5900f01a8c68",
+      "username": "maria.silva",
+      "name": "Maria Silva",
+      "password": "senha123"
+    },
+    {
+      "id": "fd14d9f0-c3c4-4471-bb2b-78b11280a602",
+      "username": "caio.souza",
+      "name": "Caio Souza",
+      "password": "senha456"
+    },
+    {
+      "id": "a0bdcaeb-3cb4-451a-b50b-9374c025986e",
+      "username": "bruno.lima",
+      "name": "Bruno Lima",
+      "password": "teste222"
+    }
+  ]
 }
