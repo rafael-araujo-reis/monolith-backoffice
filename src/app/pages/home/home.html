@@ -1,7 +1,7 @@
 <main class="layout">
     <!-- Cabeçalho -->
     <header class="header">
-        <h1>Olá, seja bem-vindo ao Backoffice</h1>
+        <h1>Olá, seja bem-vindo ao <span class="title">BackOffice <span class="subtitle">2.0</span></span></h1>
     </header>
 
     <!-- Wrapper com sidebar e conteúdo -->
@@ -34,21 +34,21 @@
                 <table>
                     <thead>
                         <tr>
-                            <th>Perfil</th>
+                            <th>Segmento</th>
                             <th>Nome</th>
                             <th>CPF / CNPJ</th>
-                            <th>Ações</th>
+                            <th>Detalhes</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr *ngFor="let client of clients">
                             <td>{{client.perfil}}</td>
                             <td>{{client.nome}}</td>
-                            <td>{{client.cpfCnpj}}</td>
+                            <td>{{client.cpfCnpj | maskCpfCnpj}}</td>
                             <td>
-                                <button>Consultar</button>
-                                <button>Editar</button>
-                                <button>Excluir</button>
+                                <button matButton="filled" color="secondary" (click)="detailsClient(client)">
+                                  Ver detalhes
+                              </button>
                             </td>
                         </tr>
                     </tbody>
