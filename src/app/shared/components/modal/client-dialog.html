@@ -1,40 +1,42 @@
 <h2 mat-dialog-title>Dados do Cliente</h2>
-<mat-dialog-content>
-  <p><strong>ID:</strong> {{ data.id }}</p>
-  <p><strong>Nome:</strong> {{ data.name }}</p>
-  <p><strong>CPF/CNPJ:</strong> {{ data.cpfCnpj }}</p>
-  <p><strong>Agencia:</strong> {{ data.agency }}</p>
-  <p><strong>Conta:</strong> {{ data.account }}</p>
-  <p><strong>Tipo Conta:</strong> {{ data.typeAccount }}</p>
-  <p><strong>Segmento:</strong> {{ data.segment }}</p>
+<form [formGroup]="clientForm">
+  <mat-dialog-content>
+    <p><strong>Nome:</strong> <input formControlName="name" [readonly]="!editMode" /></p>
+    <div class="account-info">
+      <p><strong>CPF/CNPJ:</strong> <input formControlName="cpfCnpj" readonly /></p>
+      <p><strong>Segmento:</strong> <input formControlName="segment" readonly /></p>
+    </div>
+    <div class="account-info">
+      <p><strong>Agência:</strong> <input formControlName="agency" readonly /></p>
+      <p><strong>Conta:</strong> <input formControlName="account" readonly /></p>
+      <p><strong>Tipo Conta:</strong> <input formControlName="typeAccount" readonly /></p>
+    </div>
 
-  <h3>Produtos disponíveis</h3>
-  <table>
-    <thead>
-      <tr>
-        <th>Produto</th>
-        <th>Limite Disponível</th>
-        <th>Valor Contratado</th>
-        <th>Valor Disponível</th>
-        <th>Contratado</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr *ngFor="let product of data.products">
-        <td>{{ product.product }}</td>
-        <td>{{ product.availableLimit | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</td>
-        <td>{{ product.contractedAmount | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</td>
-        <td>{{ product.availableAmount | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</td>
-        <td>{{ product.contracted ? 'Sim' : 'Não' }}</td>
-      </tr>
-    </tbody>
-  </table>
+    <h3>Produtos disponíveis</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Produto</th>
+          <th>Limite Disponível</th>
+          <th>Valor Contratado</th>
+          <th>Valor Disponível</th>
+          <th>Contratado</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let product of data.products">
+          <td>{{ product.product }}</td>
+          <td>{{ product.availableLimit | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</td>
+          <td>{{ product.contractedAmount | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</td>
+          <td>{{ product.availableAmount | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</td>
+          <td><input type="checkbox" [checked]="product.contracted" disabled /></td>
+      </tbody>
+    </table>
+  </mat-dialog-content>
 
-
-
-</mat-dialog-content>
-<mat-dialog-actions align="end">
-  <button mat-button (click)="updateDataClient()">Atualizar dados</button>
-  <button mat-button (click)="deleteClient()">Excluir cliente</button>
-  <button mat-button (click)="onClose()">Fechar</button>
-</mat-dialog-actions>
+  <mat-dialog-actions align="end">
+    <button mat-button type="button" (click)="enableEdit()" *ngIf="!editMode">Editar</button>
+    <button mat-button type="button" (click)="save()" *ngIf="editMode">Salvar</button>
+    <button mat-button type="button" (click)="onClose()">Fechar</button>
+  </mat-dialog-actions>
+</form>

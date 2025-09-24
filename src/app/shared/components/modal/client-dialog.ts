@@ -1,22 +1,76 @@
-import { Component, Inject, LOCALE_ID } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { Component, inject, Inject, LOCALE_ID } from '@angular/core';
+import { FormArray, FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { MatButtonModule } from '@angular/material/button';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
+import { MatInputModule } from '@angular/material/input';
 import { MaterialModule } from '../../material.module';
-import { CommonModule, CurrencyPipe } from '@angular/common';
+import { ClientsService } from 'app/services/clients/clients';
 
 @Component({
   selector: 'app-client-dialog',
   templateUrl: './client-dialog.html',
   styleUrls: ['./client-dialog.scss'],
   standalone: true,
-  imports: [MaterialModule, CommonModule, CurrencyPipe],
-  providers: [{ provide: LOCALE_ID, useValue: 'pt-BR' }]
+  imports: [MaterialModule, CommonModule, ReactiveFormsModule, MatInputModule, MatButtonModule],
+  providers: [FormBuilder, { provide: LOCALE_ID, useValue: 'pt-BR' }]
 })
 export class ClientDialogComponent {
-  constructor(
-    public dialogRef: MatDialogRef<ClientDialogComponent>,
-    @Inject(MAT_DIALOG_DATA) public data: any
-  ) {
-    console.log('data', data)
+
+  clientForm!: FormGroup;
+  editMode = false;
+  private fb = inject(FormBuilder);
+  private clientService = inject(ClientsService);
+  private dialogRef = inject(MatDialogRef<ClientDialogComponent>);
+  data = inject(MAT_DIALOG_DATA);
+
+  ngOnInit(): void {
+    this.clientForm = this.fb.group({
+      id: [{ value: this.data.id, disabled: true }],
+      name: [{ value: this.data.name, disabled: true }, Validators.required],
+      cpfCnpj: [{ value: this.data.cpfCnpj, disabled: true }],
+      agency: [{ value: this.data.agency, disabled: true }],
+      account: [{ value: this.data.account, disabled: true }],
+      typeAccount: [{ value: this.data.typeAccount, disabled: true }],
+      segment: [{ value: this.data.segment, disabled: true }],
+      products: this.fb.array(this.data.products.map((p: any) => this.createProductGroup(p)))
+    });
+  }
+
+  createProductGroup(product: any): FormGroup {
+    return this.fb.group({
+      product: [{ value: product.product, disabled: true }],
+      availableLimit: [{ value: product.availableLimit, disabled: true }, Validators.required],
+      contractedAmount: [{ value: product.contractedAmount, disabled: true }],
+      availableAmount: [{ value: product.availableAmount, disabled: true }],
+      contracted: [{ value: product.contracted, disabled: true }]
+    });
+  }
+
+  get products(): FormArray {
+    return this.clientForm.get('products') as FormArray;
+  }
+
+  enableEdit(): void {
+    this.editMode = true;
+    this.clientForm.get('name')?.enable();
+    this.products.controls.forEach(p => p.get('availableLimit')?.enable());
+  }
+
+  save(): void {
+    if (this.clientForm.valid) {
+      const updatedData = this.clientForm.getRawValue();
+
+      this.clientService.updateClient(this.data.id, updatedData).subscribe({
+        next: (res) => {
+          console.log('Dados salvos na API:', res);
+          this.dialogRef.close(res);
+        },
+        error: (err) => {
+          console.error('Erro ao salvar dados:', err);
+        }
+      });
+    }
   }
 
   onClose(): void {
@@ -24,13 +78,11 @@ export class ClientDialogComponent {
   }
 
   deleteClient(): void {
-    // Lógica para excluir o cliente
     console.log('Excluir cliente:', this.data);
     this.dialogRef.close();
   }
 
   updateDataClient(): void {
-    // Lógica para atualizar os dados do cliente
     console.log('Atualizar dados do cliente:', this.data);
     this.dialogRef.close();
   }
