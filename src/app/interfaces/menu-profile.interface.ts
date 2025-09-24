@@ -1,4 +1,4 @@
 export interface MenuProfile {
-    icone: string;
-    nome: string;
+    icon: string;
+    name: string;
 }

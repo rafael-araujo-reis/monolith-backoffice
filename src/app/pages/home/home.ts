@@ -27,6 +27,7 @@ export class Home {
     if (!!idUser) {
       this.clientsService.getClients(idUser).subscribe((clients: Client[]) => {
         this.clients = clients;
+        console.log(clients)
       });
     }
   }

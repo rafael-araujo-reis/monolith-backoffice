@@ -1,10 +1,10 @@
 export interface Client {
     id: string;
-    nome: string;
-    agencia: string;
-    conta: string;
-    tipoConta: string;
+    name: string;
+    agency: string;
+    account: string;
+    typeAccount: string;
     cpfCnpj: string;
-    perfil: string;
+    segment: string;
     userIdManager: string;
 }
