@@ -1,34 +1,18 @@
 <main class="layout">
-    <!-- Cabeçalho -->
-    <header class="header">
-        <h1>Olá, seja bem-vindo ao <span class="title">BackOffice <span class="subtitle">2.0</span></span></h1>
-    </header>
+    <app-header></app-header>
 
-    <!-- Wrapper com sidebar e conteúdo -->
     <div class="content-wrapper">
 
-        <!-- Sidebar -->
-        <aside class="sidebar">
-            <nav>
-                <ul>
-                    <li><a href="#">Dashboard</a></li>
-                    <li><a href="#">Relatórios</a></li>
-                    <li><a href="#">Configurações</a></li>
-                </ul>
-            </nav>
-        </aside>
+        <app-menu></app-menu>
 
-        <!-- Conteúdo principal -->
         <section class="main-content">
 
-            <!-- Cards -->
             <section class="cards">
                 <article class="card">Card produto 1</article>
                 <article class="card">Card produto 2</article>
                 <article class="card">Card produto 3</article>
             </section>
 
-            <!-- Tabela -->
             <section class="data-table">
                 <h2>Conteúdo da Página</h2>
                 <button>Adicionar novo cliente</button>
@@ -48,8 +32,8 @@
                             <td>{{client.cpfCnpj | maskCpfCnpj}}</td>
                             <td>
                                 <button matButton="filled" color="secondary" (click)="detailsClient(client)">
-                                  Ver detalhes
-                              </button>
+                                    Ver detalhes
+                                </button>
                             </td>
                         </tr>
                     </tbody>

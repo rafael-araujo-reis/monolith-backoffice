@@ -20,7 +20,7 @@ export class AuthService {
       );
   }
 
-  setSessionStorage(key:string, value: string): void {
+  setSessionStorage(key: string, value: string): void {
     sessionStorage.setItem(key, value)
   }
 

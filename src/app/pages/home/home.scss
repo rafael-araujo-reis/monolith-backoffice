@@ -7,50 +7,12 @@
     color: var(--color-text);
 }
 
-/* Cabeçalho fixo no topo */
-.header {
-    background: var(--color-primary);
-    color: #fff;
-    padding: 1rem 2rem;
-    text-align: center;
-}
-
-/* Wrapper para sidebar + conteúdo */
 .content-wrapper {
     display: flex;
     flex: 1;
     min-height: calc(100vh - 60px);
 }
 
-/* Sidebar */
-.sidebar {
-    width: 220px;
-    background: var(--color-secondary);
-    color: #fff;
-    padding: 1rem;
-}
-
-.sidebar nav ul {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-}
-
-.sidebar nav ul li {
-    margin-bottom: 1rem;
-}
-
-.sidebar nav ul li a {
-    color: #fff;
-    text-decoration: none;
-    font-weight: 500;
-}
-
-.sidebar nav ul li a:hover {
-    text-decoration: underline;
-}
-
-/* Conteúdo principal */
 .main-content {
     flex: 1;
     padding: 2rem;
@@ -58,7 +20,6 @@
     overflow-y: auto;
 }
 
-/* Cards */
 .cards {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -75,7 +36,6 @@
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
 }
 
-/* Tabela */
 .data-table {
     background: var(--color-surface);
     padding: 1rem;
@@ -98,22 +58,4 @@
 .data-table th {
     background: var(--color-primary);
     color: #fff;
-}
-
-.title {
-  color: white;
-  margin-bottom: 3rem;
-  text-align: center;
-  font-family: "Ephesis", cursive;
-  font-weight: 400;
-  font-style: normal;
-  font-size: 3rem;
-
-  .subtitle {
-      font-size: 2rem;
-
-      font-family: "Luckiest Guy", cursive;
-      font-weight: 400;
-      font-style: normal;
-  }
 }

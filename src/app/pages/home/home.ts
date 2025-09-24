@@ -7,11 +7,13 @@ import { AuthService } from 'app/services/auth/auth';
 import { ClientsService } from 'app/services/clients/clients';
 import { MaterialModule } from 'app/shared/material.module';
 import { MaskCpfCnpjPipe } from 'app/shared/pipes/mask-cpf-cnpj.pipe';
+import { Header } from 'app/shared/components/header/header';
+import { Menu } from 'app/shared/components/menu/menu';
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [CommonModule, MaskCpfCnpjPipe, MaterialModule],
+  imports: [CommonModule, MaskCpfCnpjPipe, MaterialModule, Header, Menu],
   templateUrl: './home.html',
   styleUrl: './home.scss'
 })
@@ -22,14 +24,14 @@ export class Home {
   ngOnInit(): void {
     const idUser = this.authService.getSessionStorage("userId");
 
-    if(!!idUser){
+    if (!!idUser) {
       this.clientsService.getClients(idUser).subscribe((clients: Client[]) => {
         this.clients = clients;
       });
     }
   }
 
-  detailsClient(client: Client){
+  detailsClient(client: Client) {
     this.dialog.open(ClientDialogComponent, {
       data: client
     });
