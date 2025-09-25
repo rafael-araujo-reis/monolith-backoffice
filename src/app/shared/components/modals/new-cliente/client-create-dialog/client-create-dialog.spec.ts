@@ -10,7 +10,7 @@ describe('ClientCreateDialog', () => {
     await TestBed.configureTestingModule({
       imports: [ClientCreateDialog]
     })
-    .compileComponents();
+      .compileComponents();
 
     fixture = TestBed.createComponent(ClientCreateDialog);
     component = fixture.componentInstance;

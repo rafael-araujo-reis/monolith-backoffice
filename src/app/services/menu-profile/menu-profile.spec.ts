@@ -1,7 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { MenuProfileService } from './menu-profile';
 
-
 describe('MenuProfileService', () => {
   let service: MenuProfileService;
 

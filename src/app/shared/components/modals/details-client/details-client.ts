@@ -1,13 +1,13 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject, Inject, LOCALE_ID } from '@angular/core';
+import { Component, inject, LOCALE_ID } from '@angular/core';
 import { FormArray, FormBuilder, FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { MatInputModule } from '@angular/material/input';
-import { ClientsService } from 'app/services/clients/clients';
-import { EMPTY, switchMap } from 'rxjs';
 import { AuthService } from 'app/services/auth/auth';
+import { ClientsService } from 'app/services/clients/clients';
 import { MaterialModule } from 'app/shared/material.module';
+import { EMPTY, switchMap } from 'rxjs';
 
 @Component({
   selector: 'app-details-client',

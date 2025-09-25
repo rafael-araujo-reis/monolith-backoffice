@@ -10,9 +10,9 @@ import { MaterialModule } from 'app/shared/material.module';
 })
 export class Header {
 
-  constructor(private authService: AuthService){}
+  constructor(private authService: AuthService) { }
 
-  logout(){
+  logout() {
     this.authService.logout();
   }
 }

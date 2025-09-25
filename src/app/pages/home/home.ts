@@ -1,16 +1,16 @@
-import { ClientDialogComponent } from 'app/shared/components/modals/details-client/details-client';
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { Client } from 'app/interfaces/clients.interface';
+import { Product, ProductSummary } from 'app/interfaces/products.interface';
 import { AuthService } from 'app/services/auth/auth';
 import { ClientsService } from 'app/services/clients/clients';
-import { MaterialModule } from 'app/shared/material.module';
-import { MaskCpfCnpjPipe } from 'app/shared/pipes/mask-cpf-cnpj.pipe';
 import { Header } from 'app/shared/components/header/header';
 import { Menu } from 'app/shared/components/menu/menu';
-import { Customer, Product, ProductSummary } from 'app/interfaces/products.interface';
+import { ClientDialogComponent } from 'app/shared/components/modals/details-client/details-client';
 import { ClientCreateDialog } from 'app/shared/components/modals/new-cliente/client-create-dialog/client-create-dialog';
+import { MaterialModule } from 'app/shared/material.module';
+import { MaskCpfCnpjPipe } from 'app/shared/pipes/mask-cpf-cnpj.pipe';
 
 @Component({
   selector: 'app-home',

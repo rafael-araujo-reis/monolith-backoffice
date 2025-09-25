@@ -1,9 +1,9 @@
-import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { MaterialModule } from 'app/shared/material.module';
-import { AuthService } from 'app/services/auth/auth';
+import { Component } from '@angular/core';
+import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
+import { AuthService } from 'app/services/auth/auth';
+import { MaterialModule } from 'app/shared/material.module';
 @Component({
   selector: 'app-login',
   standalone: true,
