@@ -71,7 +71,6 @@ export class ClientDialogComponent {
 
       this.clientService.updateClient(this.data.id, updatedData).subscribe({
         next: (res) => {
-          console.log('Dados salvos na API:', res);
           this.dialogRef.close(res);
         },
         error: (err) => {
@@ -110,16 +109,5 @@ export class ClientDialogComponent {
       next: () => this.dialogRef.close({ deleted: true, id: this.data.id }),
       error: (err: any) => console.error('Erro ao deletar cliente', err)
     });
-  }
-
-
-  deleteClient(): void {
-    console.log('Excluir cliente:', this.data);
-    this.dialogRef.close();
-  }
-
-  updateDataClient(): void {
-    console.log('Atualizar dados do cliente:', this.data);
-    this.dialogRef.close();
   }
 }

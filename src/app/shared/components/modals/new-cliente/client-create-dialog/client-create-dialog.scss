@@ -1,0 +1,20 @@
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+
+    .full-span {
+        grid-column: 1 / -1;
+    }
+}
+
+.product-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+
+    .limit-input {
+        flex: 1;
+    }
+}

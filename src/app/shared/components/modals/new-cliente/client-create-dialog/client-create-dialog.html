@@ -1,21 +1,23 @@
 <h2 mat-dialog-title>Novo Cliente</h2>
-<mat-dialog-content [formGroup]="form">
-    <mat-form-field appearance="outline" class="full-width">
+
+<mat-dialog-content [formGroup]="form" class="form-grid">
+
+    <mat-form-field appearance="outline">
         <mat-label>Nome</mat-label>
         <input matInput formControlName="name">
     </mat-form-field>
 
-    <mat-form-field appearance="outline" class="full-width">
+    <mat-form-field appearance="outline">
         <mat-label>Agência</mat-label>
         <input matInput formControlName="agency">
     </mat-form-field>
 
-    <mat-form-field appearance="outline" class="full-width">
+    <mat-form-field appearance="outline">
         <mat-label>Conta</mat-label>
         <input matInput formControlName="account">
     </mat-form-field>
 
-    <mat-form-field appearance="outline" class="full-width">
+    <mat-form-field appearance="outline">
         <mat-label>Tipo de Conta</mat-label>
         <mat-select formControlName="typeAccount">
             <mat-option value="Corrente">Corrente</mat-option>
@@ -23,18 +25,36 @@
         </mat-select>
     </mat-form-field>
 
-    <mat-form-field appearance="outline" class="full-width">
+    <mat-form-field appearance="outline" class="full-span">
         <mat-label>CPF/CNPJ</mat-label>
         <input matInput formControlName="cpfCnpj">
     </mat-form-field>
 
-    <mat-form-field appearance="outline" class="full-width">
+    <mat-form-field appearance="outline" class="full-span">
         <mat-label>Segmento</mat-label>
         <mat-select formControlName="segment">
             <mat-option value="PF">Pessoa Física</mat-option>
             <mat-option value="PJ">Pessoa Jurídica</mat-option>
         </mat-select>
     </mat-form-field>
+
+    <div class="full-span">
+        <h3>Produtos</h3>
+        <div formArrayName="products" *ngFor="let productCtrl of products.controls; let i = index" class="product-row">
+            <div [formGroupName]="i">
+                <mat-checkbox formControlName="selected" (change)="updateAvailableAmount(productCtrl.value, i)">
+                    {{ productCtrl.value.product }}
+                </mat-checkbox>
+
+                <mat-form-field *ngIf="productCtrl.get('selected')?.value" appearance="outline" class="limit-input">
+                    <mat-label>Limite disponível</mat-label>
+                    <input matInput type="number" formControlName="availableLimit"
+                        (input)="updateAvailableAmount(productCtrl.value, i)" />
+                </mat-form-field>
+            </div>
+        </div>
+    </div>
+
 </mat-dialog-content>
 
 <mat-dialog-actions align="end">
