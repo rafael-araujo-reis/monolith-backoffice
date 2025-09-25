@@ -1,6 +1,7 @@
 
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
+import { Router } from '@angular/router';
 import { User } from 'app/interfaces/users.interface';
 import { map, Observable, of } from 'rxjs';
 
@@ -11,7 +12,7 @@ export class AuthService {
 
   private apiUrl = "http://localhost:3000/users";
 
-  constructor(private http: HttpClient) { }
+  constructor(private http: HttpClient, private router: Router) { }
 
   login(username: string, password: string): Observable<{ id: string; name: string, profileId: string, username: string } | null> {
     return this.http.get<User[]>(`${this.apiUrl}?username=${username}&password=${password}`)
@@ -38,5 +39,10 @@ export class AuthService {
       .pipe(
         map(users => users.length > 0)
       );
+  }
+
+  logout(){
+    sessionStorage.clear();
+    this.router.navigate(['/login']);
   }
 }
