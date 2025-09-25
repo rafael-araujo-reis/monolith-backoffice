@@ -4,15 +4,15 @@ import { FormArray, FormBuilder, FormControl, FormGroup, FormsModule, ReactiveFo
 import { MatButtonModule } from '@angular/material/button';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { MatInputModule } from '@angular/material/input';
-import { MaterialModule } from '../../material.module';
 import { ClientsService } from 'app/services/clients/clients';
 import { EMPTY, switchMap } from 'rxjs';
 import { AuthService } from 'app/services/auth/auth';
+import { MaterialModule } from 'app/shared/material.module';
 
 @Component({
-  selector: 'app-client-dialog',
-  templateUrl: './client-dialog.html',
-  styleUrls: ['./client-dialog.scss'],
+  selector: 'app-details-client',
+  templateUrl: './details-client.html',
+  styleUrls: ['./details-client.scss'],
   standalone: true,
   imports: [MaterialModule, CommonModule, ReactiveFormsModule, MatInputModule, MatButtonModule, FormsModule],
   providers: [FormBuilder, { provide: LOCALE_ID, useValue: 'pt-BR' }]
