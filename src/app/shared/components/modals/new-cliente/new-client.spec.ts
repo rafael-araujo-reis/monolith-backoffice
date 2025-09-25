@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { ClientCreateDialog } from './client-create-dialog';
+import { NewClient } from './new-client';
 
-describe('ClientCreateDialog', () => {
-  let component: ClientCreateDialog;
-  let fixture: ComponentFixture<ClientCreateDialog>;
+describe('NewClient', () => {
+  let component: NewClient;
+  let fixture: ComponentFixture<NewClient>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ClientCreateDialog]
+      imports: [NewClient]
     })
       .compileComponents();
 
-    fixture = TestBed.createComponent(ClientCreateDialog);
+    fixture = TestBed.createComponent(NewClient);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

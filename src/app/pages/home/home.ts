@@ -8,7 +8,7 @@ import { ClientsService } from 'app/services/clients/clients';
 import { Header } from 'app/shared/components/header/header';
 import { Menu } from 'app/shared/components/menu/menu';
 import { ClientDialogComponent } from 'app/shared/components/modals/details-client/details-client';
-import { ClientCreateDialog } from 'app/shared/components/modals/new-cliente/client-create-dialog/client-create-dialog';
+import { NewClient } from 'app/shared/components/modals/new-cliente/new-client';
 import { MaterialModule } from 'app/shared/material.module';
 import { MaskCpfCnpjPipe } from 'app/shared/pipes/mask-cpf-cnpj.pipe';
 
@@ -86,7 +86,7 @@ export class Home {
   }
 
   newClient() {
-    const dialogRef = this.dialog.open(ClientCreateDialog, {
+    const dialogRef = this.dialog.open(NewClient, {
       width: '600px',
       panelClass: 'my-dialog',
     });

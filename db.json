@@ -477,16 +477,16 @@
           "icon": "account_balance_wallet"
         },
         {
-          "name": "Configurações",
-          "icon": "settings"
-        },
-        {
           "name": "Relatórios",
           "icon": "bar_chart"
         },
         {
           "name": "Gestão de Equipe",
           "icon": "groups"
+        },
+        {
+          "name": "Configurações",
+          "icon": "settings"
         }
       ]
     }

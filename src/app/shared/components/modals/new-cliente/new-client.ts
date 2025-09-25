@@ -8,13 +8,13 @@ import { MaterialModule } from 'app/shared/material.module';
 import { v4 as uuidv4 } from 'uuid';
 
 @Component({
-  selector: 'app-client-create-dialog',
-  templateUrl: './client-create-dialog.html',
-  styleUrls: ['./client-create-dialog.scss'],
+  selector: 'app-new-client',
+  templateUrl: './new-client.html',
+  styleUrls: ['./new-client.scss'],
   standalone: true,
   imports: [CommonModule, ReactiveFormsModule, MaterialModule, MatSelectModule],
 })
-export class ClientCreateDialog {
+export class NewClient {
   form: FormGroup;
   availableProducts = [
     { product: 'Cartão de Crédito', selected: false, availableLimit: 0, availableAmount: 0, contractedAmount: 0, contracted: false },
@@ -25,7 +25,7 @@ export class ClientCreateDialog {
 
   constructor(
     private fb: FormBuilder,
-    private dialogRef: MatDialogRef<ClientCreateDialog>,
+    private dialogRef: MatDialogRef<NewClient>,
     private authService: AuthService
   ) {
     this.form = this.fb.group({
