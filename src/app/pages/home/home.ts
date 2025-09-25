@@ -40,7 +40,8 @@ export class Home {
 
   detailsClient(client: Client) {
     const dialogRef = this.dialog.open(ClientDialogComponent, {
-      width: '80%',
+      width: '60%',
+      maxWidth: '100vw',
       panelClass: 'my-dialog',
       data: client
     });

@@ -33,8 +33,8 @@
       </tbody>
     </table>
 
-    <div *ngIf="showDeleteInput" style="margin-top: 20px; display: flex; align-items: center; gap: 8px;">
-      <mat-form-field appearance="fill" style="flex: 1;">
+    <div *ngIf="showDeleteInput" class="delete-section">
+      <mat-form-field appearance="fill" class="delete-input">
         <mat-label>Senha</mat-label>
         <input matInput [type]="hidePassword ? 'password' : 'text'" [formControl]="deletePasswordControl" />
       </mat-form-field>
@@ -45,11 +45,14 @@
   </mat-dialog-content>
 
   <mat-dialog-actions align="end">
-    <button mat-button type="button" (click)="enableEdit()" *ngIf="!editMode">Editar</button>
-    <button mat-button type="button" (click)="save()" *ngIf="editMode">Salvar</button>
-    <button mat-raised-button color="warn" type="button" (click)="passwordDelete()" *ngIf="!showDeleteInput">
+    <button mat-button type="button" (click)="enableEdit()" *ngIf="!editMode && !showDeleteInput">Editar</button>
+    <button mat-button type="button" class="save-btn" (click)="save()"
+      *ngIf="editMode && !showDeleteInput">Salvar</button>
+    <button mat-raised-button color="warn" type="button" (click)="passwordDelete()"
+      *ngIf="!showDeleteInput && !editMode">
       Excluir cliente
     </button>
-    <button mat-button type="button" (click)="onClose()">Fechar</button>
+    <button mat-button type="button" (click)="onClose()">{{(showDeleteInput || editMode ) ? 'Cancelar' :
+      'Fechar'}}</button>
   </mat-dialog-actions>
 </form>
