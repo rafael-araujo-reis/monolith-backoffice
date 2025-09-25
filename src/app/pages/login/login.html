@@ -1,4 +1,4 @@
-<main class="login-container">
+<main class="login-container" ngSkipHydration>
     <h1 class="title">BackOffice <span class="subtitle">2.0</span></h1>
     <mat-card class="card" *ngIf="form">
         <form [formGroup]="form" (ngSubmit)="onSubmit()">

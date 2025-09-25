@@ -9,7 +9,8 @@ import { Router } from '@angular/router';
   standalone: true,
   imports: [CommonModule, MaterialModule, ReactiveFormsModule],
   templateUrl: './login.html',
-  styleUrl: './login.scss'
+  styleUrl: './login.scss',
+  host: { 'ngSkipHydration': '' }
 })
 export class Login {
   form: FormGroup;
