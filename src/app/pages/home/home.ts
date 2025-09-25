@@ -1,4 +1,4 @@
-import { ClientDialogComponent } from 'app/shared/components/modal/client-dialog';
+import { ClientDialogComponent } from 'app/shared/components/modals/details-client/details-client';
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
@@ -10,6 +10,7 @@ import { MaskCpfCnpjPipe } from 'app/shared/pipes/mask-cpf-cnpj.pipe';
 import { Header } from 'app/shared/components/header/header';
 import { Menu } from 'app/shared/components/menu/menu';
 import { Customer, Product, ProductSummary } from 'app/interfaces/products.interface';
+import { ClientCreateDialog } from 'app/shared/components/modals/new-cliente/client-create-dialog/client-create-dialog';
 
 @Component({
   selector: 'app-home',
@@ -82,4 +83,23 @@ export class Home {
       contracted: counts.contracted
     }));
   }
+
+  newClient() {
+    const dialogRef = this.dialog.open(ClientCreateDialog, {
+      width: '600px',
+      panelClass: 'my-dialog',
+    });
+
+    dialogRef.afterClosed().subscribe((result) => {
+      if (result) {
+        this.clientsService.createdClient(result).subscribe((res) => {
+          this.clients.push(res);
+          this.customers.push(...res.products);
+          this.productSummary = this.summarizeProducts(this.customers);
+        });
+      }
+    });
+  }
+
+
 }

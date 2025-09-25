@@ -1,0 +1,43 @@
+<h2 mat-dialog-title>Novo Cliente</h2>
+<mat-dialog-content [formGroup]="form">
+    <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Nome</mat-label>
+        <input matInput formControlName="name">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Agência</mat-label>
+        <input matInput formControlName="agency">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Conta</mat-label>
+        <input matInput formControlName="account">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Tipo de Conta</mat-label>
+        <mat-select formControlName="typeAccount">
+            <mat-option value="Corrente">Corrente</mat-option>
+            <mat-option value="Poupança">Poupança</mat-option>
+        </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+        <mat-label>CPF/CNPJ</mat-label>
+        <input matInput formControlName="cpfCnpj">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Segmento</mat-label>
+        <mat-select formControlName="segment">
+            <mat-option value="PF">Pessoa Física</mat-option>
+            <mat-option value="PJ">Pessoa Jurídica</mat-option>
+        </mat-select>
+    </mat-form-field>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+    <button mat-button (click)="close()">Cancelar</button>
+    <button mat-raised-button color="primary" (click)="save()">Salvar</button>
+</mat-dialog-actions>

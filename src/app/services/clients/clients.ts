@@ -23,4 +23,8 @@ export class ClientsService {
   deleteClient(id: string) {
     return this.http.delete(`${this.apiUrl}/${id}`);
   }
+
+  createdClient(data: any): Observable<any> {
+    return this.http.post(this.apiUrl, data);
+  }
 }
