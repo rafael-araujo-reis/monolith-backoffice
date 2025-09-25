@@ -42,6 +42,13 @@
           "contractedAmount": 30000,
           "availableAmount": 20000,
           "contracted": true
+        },
+        {
+          "product": "Financiamento",
+          "availableLimit": 50000,
+          "contractedAmount": 30000,
+          "availableAmount": 20000,
+          "contracted": true
         }
       ]
     },

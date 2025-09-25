@@ -55,7 +55,9 @@ export class Home {
       }
 
       if (result.deleted) {
-        this.clients = this.clients.filter(c => c.id !== result.id);
+        this.clients = this.clients.filter((c: Client): boolean => c.id !== result.id);
+        this.customers = this.clients.map((client: Client): Product[] => (client.products)).flat();
+        this.productSummary = this.summarizeProducts(this.customers);
       }
     });
   }
