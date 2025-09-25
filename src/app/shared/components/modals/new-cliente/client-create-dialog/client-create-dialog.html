@@ -9,12 +9,12 @@
 
     <mat-form-field appearance="outline">
         <mat-label>Agência</mat-label>
-        <input matInput formControlName="agency">
+        <input type="number" matInput formControlName="agency">
     </mat-form-field>
 
     <mat-form-field appearance="outline">
         <mat-label>Conta</mat-label>
-        <input matInput formControlName="account">
+        <input type="number" matInput formControlName="account">
     </mat-form-field>
 
     <mat-form-field appearance="outline">
@@ -27,7 +27,7 @@
 
     <mat-form-field appearance="outline" class="full-span">
         <mat-label>CPF/CNPJ</mat-label>
-        <input matInput formControlName="cpfCnpj">
+        <input type="number" matInput formControlName="cpfCnpj">
     </mat-form-field>
 
     <mat-form-field appearance="outline" class="full-span">
@@ -39,10 +39,11 @@
     </mat-form-field>
 
     <div class="full-span">
-        <h3>Produtos</h3>
-        <div formArrayName="products" *ngFor="let productCtrl of products.controls; let i = index" class="product-row">
-            <div [formGroupName]="i">
-                <mat-checkbox formControlName="selected" (change)="updateAvailableAmount(productCtrl.value, i)">
+        <h3>Produtos disponíveis</h3>
+        <div formArrayName="products" *ngFor="let productCtrl of products.controls; let i = index">
+            <div [formGroupName]="i" class="product-row">
+                <mat-checkbox formControlName="selected" (change)="updateAvailableAmount(productCtrl.value, i)"
+                    class="product-item">
                     {{ productCtrl.value.product }}
                 </mat-checkbox>
 

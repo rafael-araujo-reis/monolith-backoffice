@@ -11,8 +11,12 @@
 .product-row {
     display: flex;
     align-items: center;
-    gap: 12px;
-    margin-bottom: 8px;
+
+    .product-item {
+        padding-bottom: 1.5rem;
+        display: flex;
+        flex: 1;
+    }
 
     .limit-input {
         flex: 1;
