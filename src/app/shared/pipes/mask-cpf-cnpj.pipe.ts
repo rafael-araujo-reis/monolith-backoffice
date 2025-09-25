@@ -8,16 +8,14 @@ export class MaskCpfCnpjPipe implements PipeTransform {
   transform(value: string | null | undefined): string {
     if (!value) return '';
 
-    const cpfCnpj = value.replace(/\D/g, '');
+    const digits = String(value).replace(/\D/g, '');
 
-    if (cpfCnpj.length === 11) {
-      return cpfCnpj.replace(/(\d{3})\d{3}\d{3}(\d{2})/, '$1.***.***-$2');
+    if (digits.length <= 11) {
+      return digits
+        .replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, '$1.***.***-$4');
+    } else {
+      return digits
+        .replace(/(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})/, '$1.***.***/****-$5');
     }
-
-    if (cpfCnpj.length === 14) {
-      return cpfCnpj.replace(/(\d{2})\d{3}\d{3}(\d{4})(\d{2})/, '$1.***.***/****-$3');
-    }
-
-    return value;
   }
 }
